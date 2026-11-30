@@ -92,6 +92,16 @@ class InvitationContractTest extends ProjectTestSupport {
                         .claim("oid", UUID.randomUUID().toString())))).andExpect(status().isNotFound());
     }
 
+    @Test void acceptsInstitutionalProBrAddressAndMatchesMicrosoftUpnCaseInsensitively() throws Exception {
+        String email = "Yasmin@UNIJORGE.PRO.BR";
+        UUID id = create(email, "INTEGRANTE");
+        UUID oid = resolved.get(email);
+        assertThat(jdbc.queryForObject("select institutional_email from nite_connect.members where institutional_email=?",
+                String.class, "yasmin@unijorge.pro.br")).isEqualTo("yasmin@unijorge.pro.br");
+        mvc.perform(post("/api/v1/invitations/" + id + "/accept")
+                .with(recipient(oid, "YASMIN@UNIJORGE.PRO.BR"))).andExpect(status().isOk());
+    }
+
     @Test void failedSendCanRetryWithoutCreatingAnotherInvitation() throws Exception {
         String email="retry@unijorge.com.br";
         when(mail.send(any(), anyString(), anyString(), anyString(), nullable(String.class), any()))

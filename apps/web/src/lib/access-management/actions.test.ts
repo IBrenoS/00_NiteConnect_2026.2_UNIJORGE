@@ -26,6 +26,13 @@ describe("mutações administrativas", () => {
       expect(body).not.toHaveProperty("projectId");
     }
   });
+  it("aceita o domínio institucional alternativo sem diferenciar maiúsculas", async () => {
+    const result = await createInvitation({ name: "Yasmin Luize", email: "Yasmin@UNIJORGE.PRO.BR", role: "INTEGRANTE" });
+    expect(result.ok).toBe(true);
+    expect(JSON.parse(mocks.fetch.mock.lastCall?.[1].body as string)).toEqual({
+      name: "Yasmin Luize", institutionalEmail: "yasmin@unijorge.pro.br", initialRole: "INTEGRANTE",
+    });
+  });
   it("reenvia, revoga, concede e revoga papel com versão e motivo opcional", async () => {
     expect((await resendInvitation(id)).ok).toBe(true);
     expect(mocks.fetch.mock.lastCall?.[0].pathname).toBe(`/api/v1/invitations/${id}/send`);

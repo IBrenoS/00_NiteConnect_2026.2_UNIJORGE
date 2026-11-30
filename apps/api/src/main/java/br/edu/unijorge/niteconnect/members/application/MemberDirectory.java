@@ -174,7 +174,7 @@ public class MemberDirectory {
     public static String normalizeEmail(String email) { return email.trim().toLowerCase(Locale.ROOT); }
     public static void validate(String name, String email) {
         if (name == null || name.isBlank() || name.length() > 160 || email == null || email.length() > 254
-                || !normalizeEmail(email).matches("[^@\\s]+@unijorge\\.com\\.br")) {
+                || !normalizeEmail(email).matches("[^@\\s]+@unijorge\\.(?:com|pro)\\.br")) {
             throw ApiException.invalid("Nome e e-mail institucional válidos são obrigatórios");
         }
     }

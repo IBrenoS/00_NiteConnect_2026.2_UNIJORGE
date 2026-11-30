@@ -41,7 +41,7 @@ async function mutate(path: string, method: "POST" | "DELETE", body?: object): P
 
 export async function createInvitation(input: { name: string; email: string; role: InitialRole }): Promise<Outcome> {
   const name = input.name.trim(), email = input.email.trim().toLowerCase();
-  if (!name || name.length > 160 || !/^[^\s@]+@unijorge\.com\.br$/i.test(email) || email.length > 254
+  if (!name || name.length > 160 || !/^[^\s@]+@unijorge\.(?:com|pro)\.br$/i.test(email) || email.length > 254
     || !initialRoles.includes(input.role)) return invalid;
   const result = await mutate("/api/v1/invitations", "POST", { name, institutionalEmail: email, initialRole: input.role });
   return result.ok ? { ok: true, message: "Convite criado. Confira a situação do envio na lista; aceite pelo provedor não confirma entrega." } : result;
