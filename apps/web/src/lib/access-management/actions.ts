@@ -33,6 +33,7 @@ async function mutate(path: string, method: "POST" | "DELETE", body?: object): P
       if (text.includes("lideranças vigentes")) return { ok: false, message: "Transfira ou encerre as lideranças de projeto vigentes antes de revogar este papel." };
       if (text.includes("janela de repetição")) return { ok: false, message: "O resultado do envio é incerto. Revogue este convite e crie outro." };
       if (text.includes("convite pendente")) return { ok: false, message: "Já existe um convite pendente para este e-mail." };
+      if (text.includes("Cadastro ou identidade já vinculados")) return { ok: false, message: "Este e-mail já está associado a um cadastro ou identidade no NITE Connect, mesmo que não apareça entre os integrantes ativos. O convite não foi enviado; consulte Acessos e Integrantes." };
       return { ok: false, message: "O registro mudou ou a operação não é permitida no estado atual. Atualize a página." };
     }
     return { ok: false, message: response.status >= 500 ? "Falha temporária do serviço. Tente novamente." : "Confira os dados e tente novamente." };

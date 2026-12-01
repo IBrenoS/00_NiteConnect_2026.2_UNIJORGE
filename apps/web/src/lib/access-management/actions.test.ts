@@ -53,4 +53,11 @@ describe("mutações administrativas", () => {
     expect((await resendInvitation(id)).ok).toBe(false);
     expect(mocks.fetch).toHaveBeenCalledTimes(2);
   });
+  it("explica conflito de cadastro no convite sem afirmar que o destinatário está ativo", async () => {
+    mocks.fetch.mockResolvedValueOnce(Response.json({ detail: "Cadastro ou identidade já vinculados" }, { status: 409 }));
+    const result = await createInvitation({ name: "Yasmin Luize", email: "yasmin@unijorge.pro.br", role: "INTEGRANTE" });
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain("mesmo que não apareça entre os integrantes ativos");
+    expect(result.message).toContain("O convite não foi enviado");
+  });
 });
