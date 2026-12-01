@@ -63,6 +63,7 @@ Este diretório é a fonte de execução do Flyway, configurada em `application.
 | V54 | [`V54__logical_project_deletion.sql`](V54__logical_project_deletion.sql) | B10.0D: registra exclusão lógica de projetos com responsável e instante, mantendo vínculos e histórico preservados. |
 | V55 | [`V55__logical_frequency_list_deletion.sql`](V55__logical_frequency_list_deletion.sql) | B10.1B: exclusão lógica auditada de listas de Frequência, preservando registros relacionados. |
 | V56 | [`V56__simplify_project_administration_reasons.sql`](V56__simplify_project_administration_reasons.sql) | B10.1D: torna opcionais justificativas em ações administrativas de projeto, preservando trilhas, atores, datas e regras de integridade; auditoria continua restrita a ações explicitamente permitidas. |
+| V57 | [`V57__allow_unijorge_pro_br_institutional_emails.sql`](V57__allow_unijorge_pro_br_institutional_emails.sql) | Permite `@unijorge.pro.br` na tabela de integrantes, preservando os e-mails existentes e a validação de `@unijorge.com.br`. |
 
 ## Aplicação
 
