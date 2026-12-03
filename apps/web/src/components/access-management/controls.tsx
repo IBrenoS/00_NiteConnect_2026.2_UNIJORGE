@@ -8,14 +8,14 @@ import { AlertDialog, Button } from "../ui";
 import { DialogFrame } from "../ui/dialog-frame";
 import { roleLabel } from "../../lib/members/status";
 import type { Invitation } from "../../lib/access-management/data";
-import { createInvitation, resendInvitation, revokeInvitation, changeInstitutionalRole, getRoleDetails } from "../../lib/access-management/actions";
+import { createInvitation, resendInvitation, renewExpiredInvitation, revokeInvitation, changeInstitutionalRole, getRoleDetails } from "../../lib/access-management/actions";
 
 const roles = ["INTEGRANTE", "GESTOR_PROJETO", "GESTOR_GERAL", "COORDENADOR"] as const;
 type Role = typeof roles[number];
 type RoleDetails = NonNullable<Awaited<ReturnType<typeof getRoleDetails>>>;
 const field = "min-h-10 w-full rounded-control border border-nite-border-control bg-nite-surface px-3 text-nite-text-primary";
 
-export function InvitationControls({ invitation, active = false }: { invitation?: Invitation; active?: boolean }) {
+export function InvitationControls({ invitation, active = false, expired = false }: { invitation?: Invitation; active?: boolean; expired?: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState(false), [confirm, setConfirm] = useState(false);
   const [busy, setBusy] = useState(false), [feedback, setFeedback] = useState("");
@@ -31,13 +31,19 @@ export function InvitationControls({ invitation, active = false }: { invitation?
     setBusy(true); const outcome = await resendInvitation(invitation.id); setBusy(false); setFeedback(outcome.message);
     if (outcome.ok) router.refresh();
   }
+  async function renew() {
+    if (!invitation) return;
+    setBusy(true); const outcome = await renewExpiredInvitation(invitation.id); setBusy(false); setFeedback(outcome.message);
+    if (outcome.ok) router.push(`/gestao/acessos-e-convites?${new URLSearchParams({ tab: "convites", q: invitation.email })}`);
+  }
   async function revoke() {
     if (!invitation) return;
     setBusy(true); const outcome = await revokeInvitation(invitation.id, reason); setBusy(false); setFeedback(outcome.message);
     if (outcome.ok) { setConfirm(false); router.refresh(); }
   }
   return <div className="flex flex-wrap items-center gap-2">
-    {invitation ? <>{active && (invitation.sendState === "FAILED" || invitation.sendState === "NOT_SENT") ? <Button size="compact" type="button" variant="secondary" disabled={busy} onClick={() => void resend()}>Reenviar</Button> : null}
+    {invitation ? <>{expired && !invitation.acceptedAt && !invitation.revokedAt ? <Button size="compact" type="button" variant="secondary" disabled={busy} onClick={() => void renew()}>Reenviar por 3 dias</Button> : null}
+      {active && (invitation.sendState === "FAILED" || invitation.sendState === "NOT_SENT") ? <Button size="compact" type="button" variant="secondary" disabled={busy} onClick={() => void resend()}>Reenviar</Button> : null}
       {!invitation.acceptedAt && !invitation.revokedAt ? <Button size="compact" type="button" variant="destructive" disabled={busy} onClick={() => setConfirm(true)}>Revogar</Button> : null}</>
       : <Button size="compact" type="button" onClick={() => setOpen(true)}>Novo convite</Button>}
     {feedback && <span role="status" className="max-w-72 text-type-metadata text-nite-text-secondary">{feedback}</span>}

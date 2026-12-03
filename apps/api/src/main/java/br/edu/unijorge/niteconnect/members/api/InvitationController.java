@@ -37,6 +37,13 @@ public class InvitationController {
     InvitationService.Invitation resend(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
         return invitations.dispatch(identities.member(jwt), id);
     }
+    @PostMapping("/{id}/renew")
+    @ResponseStatus(HttpStatus.CREATED)
+    InvitationService.Invitation renew(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
+        UUID actor = identities.member(jwt);
+        InvitationService.Invitation created = invitations.renewExpired(actor, id);
+        return invitations.dispatch(actor, created.id());
+    }
     @PostMapping("/{id}/accept")
     Member accept(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id) {
         return invitations.accept(id, jwt);

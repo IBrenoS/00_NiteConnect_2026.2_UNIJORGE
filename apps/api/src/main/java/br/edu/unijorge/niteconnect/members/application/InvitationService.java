@@ -92,6 +92,18 @@ public class InvitationService {
         return require(id);
     }
 
+    @Transactional
+    public Invitation renewExpired(UUID actor, UUID id) {
+        transactions.lock(); access.requireAdministrator(actor);
+        Invitation previous = require(id);
+        if (previous.acceptedAt() != null || previous.revokedAt() != null || previous.expiresAt().isAfter(Instant.now()))
+            throw ApiException.conflict("Somente convites expirados podem ser reenviados por mais três dias");
+        Invitation renewed = create(actor, previous.name(), previous.email(), previous.initialRole());
+        audit.record(actor, previous.memberId(), "INVITATION_REVOKED", id.toString(), renewed.id().toString(),
+                "Convite expirado substituído por novo convite");
+        return renewed;
+    }
+
     @Transactional(readOnly=true)
     public PageResult<Invitation> list(UUID actor, int page, int size, String state, String query) {
         access.requireAdministrator(actor); PageResult.validate(page,size);

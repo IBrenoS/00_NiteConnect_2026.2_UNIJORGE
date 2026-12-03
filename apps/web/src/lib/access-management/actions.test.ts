@@ -4,7 +4,7 @@ vi.mock("../auth/server-session", () => ({ requireAuthenticatedNiteSession: mock
 vi.mock("../api/server", () => ({ resolveApiUrl: (path: string) => new URL(path, "https://api.example.test") }));
 vi.mock("./data", () => ({ initialRoles: ["INTEGRANTE", "GESTOR_PROJETO", "GESTOR_GERAL", "COORDENADOR"] }));
 vi.mock("next/cache", () => ({ revalidatePath: mocks.revalidate }));
-import { changeInstitutionalRole, createInvitation, resendInvitation, revokeInvitation } from "./actions";
+import { changeInstitutionalRole, createInvitation, renewExpiredInvitation, resendInvitation, revokeInvitation } from "./actions";
 
 const id = "11111111-1111-4111-8111-111111111111";
 beforeEach(() => {
@@ -43,6 +43,13 @@ describe("mutações administrativas", () => {
     expect((await changeInstitutionalRole({ memberId: id, role: "GESTOR_PROJETO", version: 3, reason: "Ajuste", operation: "revoke" })).ok).toBe(true);
     expect(mocks.fetch.mock.lastCall?.[0].pathname).toBe(`/api/v1/members/${id}/roles/GESTOR_PROJETO`);
     expect(JSON.parse(mocks.fetch.mock.lastCall?.[1].body)).toEqual({ expectedVersion: 3, reason: "Ajuste" });
+  });
+  it("renova convite expirado por ID sem redigitar os dados pessoais", async () => {
+    const result = await renewExpiredInvitation(id);
+    expect(result.ok).toBe(true);
+    expect(mocks.fetch.mock.lastCall?.[0].pathname).toBe(`/api/v1/invitations/${id}/renew`);
+    expect(mocks.fetch.mock.lastCall?.[1].body).toBeUndefined();
+    expect(result.message).toContain("três dias");
   });
   it("apresenta impedimentos específicos e recusa papel sem autoridade", async () => {
     mocks.fetch.mockResolvedValueOnce(Response.json({ detail: "É necessário preservar um administrador ativo" }, { status: 409 }))

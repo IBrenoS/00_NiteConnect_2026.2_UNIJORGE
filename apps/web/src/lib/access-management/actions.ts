@@ -33,6 +33,7 @@ async function mutate(path: string, method: "POST" | "DELETE", body?: object): P
       if (text.includes("lideranças vigentes")) return { ok: false, message: "Transfira ou encerre as lideranças de projeto vigentes antes de revogar este papel." };
       if (text.includes("janela de repetição")) return { ok: false, message: "O resultado do envio é incerto. Revogue este convite e crie outro." };
       if (text.includes("convite pendente")) return { ok: false, message: "Já existe um convite pendente para este e-mail." };
+      if (text.includes("Somente convites expirados")) return { ok: false, message: "Este convite já não está expirado ou foi alterado. Atualize a lista antes de reenviar." };
       if (text.includes("Cadastro ou identidade já vinculados")) return { ok: false, message: "Este e-mail já está associado a um cadastro ou identidade no NITE Connect, mesmo que não apareça entre os integrantes ativos. O convite não foi enviado; consulte Acessos e Integrantes." };
       return { ok: false, message: "O registro mudou ou a operação não é permitida no estado atual. Atualize a página." };
     }
@@ -51,6 +52,11 @@ export async function resendInvitation(id: string): Promise<Outcome> {
   if (!uuid.test(id)) return invalid;
   const result = await mutate(`/api/v1/invitations/${id}/send`, "POST");
   return result.ok ? { ok: true, message: "Tentativa registrada. Aceite pelo provedor não confirma entrega." } : result;
+}
+export async function renewExpiredInvitation(id: string): Promise<Outcome> {
+  if (!uuid.test(id)) return invalid;
+  const result = await mutate(`/api/v1/invitations/${id}/renew`, "POST");
+  return result.ok ? { ok: true, message: "Novo convite criado com validade de três dias. Confira a situação do envio na lista." } : result;
 }
 export async function revokeInvitation(id: string, reason: string): Promise<Outcome> {
   if (!uuid.test(id) || reason.length > 1000) return invalid;

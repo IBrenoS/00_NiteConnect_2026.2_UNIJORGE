@@ -9,6 +9,7 @@ import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequ
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import java.time.Instant;
+import java.util.Locale;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -35,7 +36,7 @@ class InvitationContractTest extends ProjectTestSupport {
                 .content("{\"name\":\"Pessoa Convidada\",\"institutionalEmail\":\"" + email
                         + "\",\"initialRole\":\"" + role + "\"}"))
                 .andExpect(status().isCreated()).andExpect(jsonPath("$.sendState").value("ACCEPTED_BY_PROVIDER"));
-        return jdbc.queryForObject("select id from nite_connect.invitations where member_id=(select id from nite_connect.members where institutional_email=?)", UUID.class, email);
+        return jdbc.queryForObject("select id from nite_connect.invitations where member_id=(select id from nite_connect.members where institutional_email=?)", UUID.class, email.toLowerCase(Locale.ROOT));
     }
 
     @ParameterizedTest
@@ -117,6 +118,32 @@ class InvitationContractTest extends ProjectTestSupport {
         verify(mail,times(2)).send(eq(id),anyString(),eq(email),eq("INTEGRANTE"),nullable(String.class),any());
         assertThat(jdbc.queryForObject("select send_attempts from nite_connect.invitations where id=?",Integer.class,id)).isEqualTo(2);
         assertThat(jdbc.queryForObject("select count(*) from nite_connect.members where institutional_email=?",Integer.class,email)).isEqualTo(1);
+    }
+
+    @Test void renewsOnlyExpiredInvitationWithFreshValidityAndPreservedDeliveryHistory() throws Exception {
+        String email = "renew-expired@unijorge.pro.br";
+        UUID original = create(email, "COORDENADOR");
+        mvc.perform(post("/api/v1/invitations/" + original + "/renew").with(token(ADMIN)))
+                .andExpect(status().isConflict());
+        jdbc.update("update nite_connect.invitations set created_at=current_timestamp-interval '4 days',expires_at=current_timestamp-interval '1 day' where id=?", original);
+        mvc.perform(post("/api/v1/invitations/" + original + "/renew").with(token(MEMBER)))
+                .andExpect(status().isForbidden());
+        mvc.perform(post("/api/v1/invitations/" + original + "/renew").with(token(ADMIN)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.email").value(email))
+                .andExpect(jsonPath("$.initialRole").value("COORDENADOR"))
+                .andExpect(jsonPath("$.sendState").value("ACCEPTED_BY_PROVIDER"));
+        UUID renewed = jdbc.queryForObject("select id from nite_connect.invitations where member_id=(select id from nite_connect.members where institutional_email=?) and id<>?", UUID.class, email, original);
+        assertThat(renewed).isNotEqualTo(original);
+        assertThat(jdbc.queryForObject("select revoked_at is not null from nite_connect.invitations where id=?", Boolean.class, original)).isTrue();
+        assertThat(jdbc.queryForObject("select provider_message_id from nite_connect.invitations where id=?", String.class, original)).isEqualTo("resend-test-id");
+        assertThat(jdbc.queryForObject("select expires_at > current_timestamp + interval '71 hours' from nite_connect.invitations where id=?", Boolean.class, renewed)).isTrue();
+        assertThat(jdbc.queryForObject("select created_by from nite_connect.invitations where id=?", UUID.class, renewed)).isEqualTo(ADMIN);
+        verify(mail).send(eq(renewed), eq("Pessoa Convidada"), eq(email), eq("COORDENADOR"), isNull(), any());
+        mvc.perform(post("/api/v1/invitations/" + original + "/renew").with(token(ADMIN)))
+                .andExpect(status().isConflict());
+        mvc.perform(post("/api/v1/invitations/" + renewed + "/renew").with(token(ADMIN)))
+                .andExpect(status().isConflict());
     }
 
     @Test void searchesInvitationsAcrossTheFullPageAndEscapesWildcards() throws Exception {

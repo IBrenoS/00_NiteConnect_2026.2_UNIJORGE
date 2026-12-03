@@ -157,7 +157,7 @@ public class SecurityConfiguration {
                                 "/api/v1/invitations", "/api/v1/audit-events")
                             .access(authenticatedJwt)
                         .requestMatchers(HttpMethod.POST, "/api/v1/me/profile/photo", "/api/v1/me/access", "/api/v1/members", "/api/v1/invitations",
-                                "/api/v1/invitations/*/accept", "/api/v1/invitations/*/send", "/api/v1/members/*/roles")
+                                "/api/v1/invitations/*/accept", "/api/v1/invitations/*/send", "/api/v1/invitations/*/renew", "/api/v1/members/*/roles")
                             .access(authenticatedJwt)
                         .requestMatchers(HttpMethod.PATCH, "/api/v1/me/profile", "/api/v1/members/*", "/api/v1/members/*/status")
                             .access(authenticatedJwt)
