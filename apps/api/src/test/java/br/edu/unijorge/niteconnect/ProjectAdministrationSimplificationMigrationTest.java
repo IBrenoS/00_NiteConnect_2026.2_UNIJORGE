@@ -46,9 +46,9 @@ class ProjectAdministrationSimplificationMigrationTest {
 
         var flyway = Flyway.configure().dataSource(postgres.getJdbcUrl(), postgres.getUsername(), postgres.getPassword())
                 .locations("classpath:Migrations").load();
-        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(3);
+        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(4);
         flyway.validate();
-        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("56");
+        assertThat(flyway.info().current().getVersion().getVersion()).isEqualTo("57");
 
         assertThat(jdbc.queryForObject("select start_reason from nite_connect.project_memberships where id=?", String.class, membership)).isEqualTo("Motivo legado");
         assertThat(jdbc.queryForObject("select start_reason from nite_connect.project_leadership_history where id=?", String.class, leadership)).isEqualTo("Motivo legado");
