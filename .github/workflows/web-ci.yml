@@ -9,10 +9,6 @@ on:
       - ".github/workflows/web-ci.yml"
   push:
     branches: [main]
-    paths:
-      - "apps/web/**"
-      - "docs/design-system/**"
-      - ".github/workflows/web-ci.yml"
 
 permissions:
   contents: read
