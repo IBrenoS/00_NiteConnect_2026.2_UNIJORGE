@@ -9,12 +9,6 @@ on:
       - '.github/workflows/backend-ci.yml'
   push:
     branches: [main, 'chore/**', 'feat/**', 'fix/**', 'infra/**']
-    paths:
-      - 'apps/api/**'
-      - 'infra/cloudflare/**'
-      - 'docs/implementation/staging-bloco-02.md'
-      - 'docs/superpowers/specs/2026-10-16-bloco-02-staging-design.md'
-      - '.github/workflows/backend-ci.yml'
 permissions:
   contents: read
 jobs:
