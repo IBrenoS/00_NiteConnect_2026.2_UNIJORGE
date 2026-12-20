@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Button, Surface } from "../ui";
 import { signOutOfNite } from "../../lib/auth/actions";
 import type { NiteMember } from "../../lib/auth/identity";
@@ -49,19 +48,26 @@ function InstitutionalLogin({ member = null, roles = [], error = null }: Institu
   const feedback = loginError(error);
 
   return (
-    <main className="min-h-svh bg-nite-background text-nite-text-primary min-[56rem]:grid min-[56rem]:grid-cols-[minmax(28rem,39%)_minmax(0,1fr)]">
+    <main className="relative min-h-svh bg-nite-background text-nite-text-primary min-[56rem]:grid min-[56rem]:grid-cols-[minmax(28rem,39%)_minmax(0,1fr)]">
       <section
         aria-labelledby="institutional-login-heading"
         className="flex min-h-svh min-w-0 flex-col px-6 py-8 sm:px-10 lg:px-8 xl:px-12"
       >
         <div className="mx-auto flex w-full max-w-[30rem] flex-1 flex-col">
-          <header className="flex items-center gap-3">
-            <div className="flex min-w-0 items-center gap-3">
-              <Image src="/icon.svg" alt="" width={40} height={40} className="size-8 shrink-0 sm:size-10" unoptimized />
-              <span className="whitespace-nowrap font-sans text-type-metadata font-semibold tracking-[0.08em] text-nite-text-primary sm:text-type-label">
-                NITE CONNECT
-              </span>
-            </div>
+          <header className="h-10 shrink-0">
+            <a
+              href="https://nite.tec.br/"
+              aria-label="Home — voltar ao Portal NITE"
+              className="absolute left-0 top-6 z-10 inline-flex h-10 w-[5.5rem] items-center rounded-2xl border border-transparent bg-transparent px-4 text-sm font-semibold text-nite-text-secondary transition-colors duration-200 hover:text-nite-text-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-nite-focus md:left-6"
+            >
+              <svg aria-hidden="true" className="-ml-1 mr-1 size-3.5" viewBox="0 0 24 24" fill="none">
+                <path
+                  fill="currentColor"
+                  d="M14.7929 4.29302C15.1834 3.90249 15.8164 3.90249 16.207 4.29302C16.5975 4.68354 16.5975 5.31655 16.207 5.70708L10.6211 11.2929C10.2306 11.6835 10.2306 12.3166 10.6211 12.7072L16.207 18.293C16.5975 18.6835 16.5975 19.3166 16.207 19.7071C15.8164 20.0976 15.1834 20.0976 14.7929 19.7071L7.79289 12.7071C7.40237 12.3166 7.40237 11.6835 7.79289 11.293L14.7929 4.29302Z"
+                />
+              </svg>
+              Home
+            </a>
           </header>
 
           <div className="my-auto grid min-h-0 grid-rows-[minmax(min-content,1fr)_minmax(min-content,1fr)] py-12 sm:py-16">

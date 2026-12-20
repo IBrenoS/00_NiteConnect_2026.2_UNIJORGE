@@ -26,6 +26,11 @@ describe("InstitutionalLogin", () => {
 
     expect(html).toContain("Bem-vindo ao");
     expect(html).toContain("NITE Connect.");
+    expect(html).not.toContain("NITE CONNECT</span>");
+    expect(html).not.toContain('src="/icon.svg"');
+    expect(html).toContain('href="https://nite.tec.br/"');
+    expect(html).toContain('aria-label="Home — voltar ao Portal NITE"');
+    expect(html).toContain("Home</a>");
     expect(html).toContain("Acesse seu espaço de trabalho com sua conta institucional.");
     expect(html).toContain("Acesso exclusivo aos integrantes autorizados do NITE.");
     expect(html).not.toContain('aria-label="Tema da interface"');
@@ -42,7 +47,7 @@ describe("InstitutionalLogin", () => {
     expect(html).toContain("min-[56rem]:grid-cols-[minmax(28rem,39%)_minmax(0,1fr)]");
     expect(html).toContain("h-full min-h-svh w-full overflow-hidden");
     expect(html).toContain("object-cover object-center");
-    expect(html).toContain('alt=""');
+    expect(html).not.toContain("<img");
     expect(html).not.toContain('type="email"');
     expect(html).not.toContain('type="password"');
     expect(html).not.toContain("access_token");
