@@ -1,42 +1,55 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+
+import styles from "./institutional-visual-panel.module.css";
 
 const VIDEO_MEDIA_QUERY = "(min-width: 56rem) and (prefers-reduced-motion: no-preference)";
 const VIDEO_SRC = "/videos/nite-connect-login.mp4";
 
 function InstitutionalVisualPanel() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(VIDEO_MEDIA_QUERY);
     const video = videoRef.current;
-    const source = video?.querySelector("source");
+    if (!video) return;
+    let loadTimeout: number | undefined;
+    let wasEligible = mediaQuery.matches;
 
-    if (!video || !source) return;
-
-    const refreshVideoSource = () => {
-      if (mediaQuery.matches) {
-        if (source.getAttribute("src") !== VIDEO_SRC) {
-          source.setAttribute("src", VIDEO_SRC);
-          video.load();
-        }
-      } else if (source.hasAttribute("src")) {
+    const updatePlayback = () => {
+      window.clearTimeout(loadTimeout);
+      const eligible = mediaQuery.matches;
+      if (eligible) {
+        if (!wasEligible) video.load();
+        loadTimeout = window.setTimeout(() => {
+          if (video.currentTime < 0.05) setFailed(true);
+        }, 10_000);
+        void video.play().catch(() => {
+          if (mediaQuery.matches) setFailed(true);
+        });
+      } else {
         video.pause();
-        source.removeAttribute("src");
-        video.load();
+        if (wasEligible) video.load();
+        setFailed(false);
       }
+      wasEligible = eligible;
     };
 
-    mediaQuery.addEventListener("change", refreshVideoSource);
-    refreshVideoSource();
+    mediaQuery.addEventListener("change", updatePlayback);
+    updatePlayback();
 
-    return () => mediaQuery.removeEventListener("change", refreshVideoSource);
+    return () => {
+      window.clearTimeout(loadTimeout);
+      mediaQuery.removeEventListener("change", updatePlayback);
+    };
   }, []);
 
   return (
     <div className="hidden min-w-0 min-[56rem]:flex min-[56rem]:min-h-svh" aria-hidden="true">
-      <div className="relative h-full min-h-svh w-full overflow-hidden">
+      <div className={`relative h-full min-h-svh w-full overflow-hidden ${styles.reducedMotionFallback}`}>
         <video
           ref={videoRef}
           aria-hidden="true"
@@ -44,12 +57,26 @@ function InstitutionalVisualPanel() {
           muted
           loop
           playsInline
-          preload="none"
-          poster="/images/nite-connect-login-visual.png"
+          preload="auto"
+          onError={() => {
+            if (window.matchMedia(VIDEO_MEDIA_QUERY).matches) setFailed(true);
+          }}
+          onPlaying={() => setFailed(false)}
           className="absolute inset-0 size-full object-cover object-center"
         >
-          <source data-src={VIDEO_SRC} type="video/mp4" />
+          <source src={VIDEO_SRC} media={VIDEO_MEDIA_QUERY} type="video/mp4" />
         </video>
+        {failed ? (
+          <Image
+            src="/images/nite-connect-login-visual.png"
+            alt=""
+            fill
+            sizes="61vw"
+            unoptimized
+            loading="eager"
+            className="absolute inset-0 size-full object-cover object-center"
+          />
+        ) : null}
       </div>
     </div>
   );

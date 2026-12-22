@@ -1,0 +1,10 @@
+@media (min-width: 56rem) and (prefers-reduced-motion: reduce) {
+  .reducedMotionFallback {
+    background: center / cover no-repeat
+      url("/images/nite-connect-login-visual.png");
+  }
+
+  .reducedMotionFallback video {
+    display: none;
+  }
+}

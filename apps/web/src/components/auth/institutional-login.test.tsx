@@ -42,8 +42,11 @@ describe("InstitutionalLogin", () => {
     expect(html).toContain('muted=""');
     expect(html).toContain('loop=""');
     expect(html).toContain('playsInline=""');
-    expect(html).toContain('poster="/images/nite-connect-login-visual.png"');
-    expect(html).toContain('data-src="/videos/nite-connect-login.mp4"');
+    expect(html).toContain('src="/videos/nite-connect-login.mp4"');
+    expect(html).toContain('media="(min-width: 56rem) and (prefers-reduced-motion: no-preference)"');
+    expect(html).toContain('preload="auto"');
+    expect(html).not.toContain("poster=");
+    expect(html).not.toContain("data-src=");
     expect(html).toContain("min-[56rem]:grid-cols-[minmax(28rem,39%)_minmax(0,1fr)]");
     expect(html).toContain("h-full min-h-svh w-full overflow-hidden");
     expect(html).toContain("object-cover object-center");
