@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "common_context": [
+    "AGENTS.md",
+    "docs/microsoft-365/AGENTS.md",
+    "docs/microsoft-365/CONTEXT.md",
+    "docs/microsoft-365/DECISIONS.md",
+    "docs/microsoft-365/SECURITY.md",
+    "docs/microsoft-365/STATE.md",
+    "docs/microsoft-365/HANDOFF.md",
+    "docs/microsoft-365/HARNESS.md"
+  ],
+  "blocks": [
+    {
+      "id": "M365-00",
+      "title": "Engenharia de contexto e harness",
+      "depends_on": [],
+      "context": [
+        "docs/microsoft-365/ARCHITECTURE.md",
+        "docs/microsoft-365/CAPABILITIES.md",
+        "docs/microsoft-365/ROADMAP.md"
+      ],
+      "gates": [
+        {
+          "id": "context",
+          "description": "Contexto, decisões e fontes locais consolidados"
+        },
+        {
+          "id": "harness",
+          "description": "Manifestos e testes locais do harness aprovados"
+        },
+        {
+          "id": "scope",
+          "description": "Diff sem alterações funcionais e handoff registrado"
+        }
+      ]
+    },
+    {
+      "id": "M365-01",
+      "title": "Auditoria e prova Microsoft Graph",
+      "depends_on": [
+        "M365-00"
+      ],
+      "context": [
+        "docs/microsoft-365/CAPABILITIES.md",
+        "docs/microsoft-365/ARCHITECTURE.md",
+        "docs/implementation/auth-web-entra.md",
+        "docs/implementation/reunioes-backend.md",
+        "apps/api/AGENTS.md",
+        "apps/api/src/main/java/br/edu/unijorge/niteconnect/meetings/infrastructure/MsalGraphTokenAcquirer.java",
+        "apps/api/src/main/java/br/edu/unijorge/niteconnect/meetings/infrastructure/GraphTokenAcquirer.java"
+      ],
+      "gates": [
+        {
+          "id": "authority",
+          "description": "Conta/tenant, escopos, consentimento e ambiente de teste confirmados"
+        },
+        {
+          "id": "probe",
+          "description": "Evidência sanitizada de leituras, caso negado e operações autorizadas ou limitações aceitas"
+        },
+        {
+          "id": "coverage",
+          "description": "Matriz de cobertura real, alternativas e decisão de viabilidade revisadas"
+        }
+      ]
+    },
+    {
+      "id": "M365-02",
+      "title": "Arquitetura e contratos",
+      "depends_on": [
+        "M365-01"
+      ],
+      "context": [
+        "docs/microsoft-365/ARCHITECTURE.md",
+        "docs/microsoft-365/CAPABILITIES.md",
+        "docs/implementation/bloco-05-6-0-contrato-funcional-documental.md",
+        "docs/implementation/bloco-05-7b-contratos-documentais.md",
+        "apps/api/src/main/java/br/edu/unijorge/niteconnect/documents/application/DocumentObjectStore.java",
+        "apps/api/src/main/java/br/edu/unijorge/niteconnect/documents/application/DocumentCapabilityService.java",
+        "apps/api/AGENTS.md"
+      ],
+      "gates": [
+        {
+          "id": "contract",
+          "description": "Identidades, portas, DTOs e semânticas aprovados"
+        },
+        {
+          "id": "security",
+          "description": "Autorização, transição e estratégia de token/conflito aprovadas"
+        },
+        {
+          "id": "tests",
+          "description": "Plano de testes de contrato e migração revisado"
+        }
+      ]
+    },
+    {
+      "id": "M365-03",
+      "title": "Provedores OneDrive e SharePoint",
+      "depends_on": [
+        "M365-02"
+      ],
+      "context": [
+        "docs/microsoft-365/ARCHITECTURE.md",
+        "docs/microsoft-365/CAPABILITIES.md",
+        "apps/api/AGENTS.md",
+        "apps/api/src/main/java/br/edu/unijorge/niteconnect/documents/application/DocumentCoreService.java",
+        "apps/api/src/main/java/br/edu/unijorge/niteconnect/documents/application/DocumentLibraryService.java",
+        "docs/implementation/biblioteca-institucional-backend.md"
+      ],
+      "gates": [
+        {
+          "id": "operations",
+          "description": "Navegação, paginação, leitura/escrita em ambiente autorizado"
+        },
+        {
+          "id": "isolation",
+          "description": "Isolamento entre usuário, tenant e projeto; falhas negativas"
+        },
+        {
+          "id": "tests",
+          "description": "Testes proporcionais e contratos atualizados"
+        }
+      ]
+    },
+    {
+      "id": "M365-04",
+      "title": "Compartilhamentos e indexação",
+      "depends_on": [
+        "M365-03"
+      ],
+      "context": [
+        "docs/microsoft-365/CAPABILITIES.md",
+        "apps/api/AGENTS.md",
+        "apps/api/src/main/java/br/edu/unijorge/niteconnect/documents/infrastructure/DocumentSharingRepository.java",
+        "apps/api/src/main/java/br/edu/unijorge/niteconnect/documents/application/DocumentCapabilityService.java",
+        "docs/implementation/bloco-05-4-compartilhamento.md"
+      ],
+      "gates": [
+        {
+          "id": "sharing",
+          "description": "Compartilhamentos conhecidos, listagem e limites externos"
+        },
+        {
+          "id": "sync",
+          "description": "Reconciliação, revogação, ausência de grant local e falha segura"
+        },
+        {
+          "id": "tests",
+          "description": "Testes e limitações de descoberta aceitos"
+        }
+      ]
+    },
+    {
+      "id": "M365-05",
+      "title": "Lixeira nativa e versionamento",
+      "depends_on": [
+        "M365-04"
+      ],
+      "context": [
+        "docs/microsoft-365/CAPABILITIES.md",
+        "docs/implementation/bloco-05-6-3a-descarte-seguro.md",
+        "docs/implementation/bloco-05-6-3b-politica-interna.md",
+        "docs/implementation/bloco-05-7b-contratos-documentais.md",
+        "apps/api/AGENTS.md"
+      ],
+      "gates": [
+        {
+          "id": "trash",
+          "description": "Exclusão real, listagem e recuperação suportadas ou lacunas aceitas"
+        },
+        {
+          "id": "retention",
+          "description": "Retenção/hold/purge reconciliados, sem descarte automático indevido"
+        },
+        {
+          "id": "versions",
+          "description": "Versões/conflitos e testes autorizados comprovados"
+        }
+      ]
+    },
+    {
+      "id": "M365-06",
+      "title": "Collabora e WOPI",
+      "depends_on": [
+        "M365-05"
+      ],
+      "context": [
+        "docs/microsoft-365/ARCHITECTURE.md",
+        "apps/api/AGENTS.md",
+        "apps/web/AGENTS.md",
+        "apps/api/src/main/java/br/edu/unijorge/niteconnect/documents/application/DocumentWopiService.java",
+        "apps/api/src/main/java/br/edu/unijorge/niteconnect/documents/api/WopiController.java",
+        "docs/implementation/bloco-05-5-integracao-meus-arquivos.md"
+      ],
+      "gates": [
+        {
+          "id": "authorization",
+          "description": "Token de callback, revogação e isolamento homologados"
+        },
+        {
+          "id": "editor",
+          "description": "Leitura, lock, edição e salvamento no mesmo item, conflito real"
+        },
+        {
+          "id": "tests",
+          "description": "Regressão WOPI e LanguageTool preservados"
+        }
+      ]
+    },
+    {
+      "id": "M365-07",
+      "title": "Adaptação frontend",
+      "depends_on": [
+        "M365-06"
+      ],
+      "context": [
+        "apps/web/AGENTS.md",
+        "docs/implementation/bloco-05-5-integracao-meus-arquivos.md",
+        "docs/implementation/padronizacao-controles-ui.md",
+        "docs/microsoft-365/CAPABILITIES.md"
+      ],
+      "gates": [
+        {
+          "id": "routes",
+          "description": "Rotas existentes e capacidades reais verificadas"
+        },
+        {
+          "id": "ux",
+          "description": "Estados e regressões visuais/funcionais"
+        },
+        {
+          "id": "tests",
+          "description": "Testes web e contratos consumidores aprovados"
+        }
+      ]
+    },
+    {
+      "id": "M365-08",
+      "title": "Migração documental do R2",
+      "depends_on": [
+        "M365-07"
+      ],
+      "context": [
+        "docs/microsoft-365/ARCHITECTURE.md",
+        "docs/implementation/datacenter-redeploy.md",
+        "apps/api/src/main/java/br/edu/unijorge/niteconnect/documents/infrastructure/S3DocumentObjectStore.java",
+        "docs/implementation/biblioteca-institucional-backend.md",
+        "apps/api/AGENTS.md"
+      ],
+      "gates": [
+        {
+          "id": "inventory",
+          "description": "Inventário, classificação, mapping, hash, versões e permissões"
+        },
+        {
+          "id": "rollback",
+          "description": "Dry-run, backup, reconciliação e rollback comprovados"
+        },
+        {
+          "id": "cutover",
+          "description": "Aceite específico e resultado do corte, origem preservada até autorização"
+        }
+      ]
+    },
+    {
+      "id": "M365-09",
+      "title": "Homologação e implantação",
+      "depends_on": [
+        "M365-08"
+      ],
+      "context": [
+        "docs/microsoft-365/ROADMAP.md",
+        "docs/implementation/datacenter-redeploy.md",
+        "docs/implementation/bloco-05-5-integracao-meus-arquivos.md",
+        ".github/workflows/backend-ci.yml",
+        ".github/workflows/web-ci.yml"
+      ],
+      "gates": [
+        {
+          "id": "quality",
+          "description": "Matriz E2E, CI e segurança"
+        },
+        {
+          "id": "operations",
+          "description": "Recuperação, observabilidade e aceite específico de implantação"
+        },
+        {
+          "id": "delivery",
+          "description": "Resultado pós-implantação e pendências registradas"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "blocks": {
+    "M365-00": {
+      "status": "completed",
+      "evidence": {
+        "context": "docs/microsoft-365/harness/evidence/M365-00.md",
+        "harness": "docs/microsoft-365/harness/evidence/M365-00.md",
+        "scope": "docs/microsoft-365/harness/evidence/M365-00.md"
+      }
+    },
+    "M365-01": {
+      "status": "planned",
+      "evidence": {}
+    },
+    "M365-02": {
+      "status": "planned",
+      "evidence": {}
+    },
+    "M365-03": {
+      "status": "planned",
+      "evidence": {}
+    },
+    "M365-04": {
+      "status": "planned",
+      "evidence": {}
+    },
+    "M365-05": {
+      "status": "planned",
+      "evidence": {}
+    },
+    "M365-06": {
+      "status": "planned",
+      "evidence": {}
+    },
+    "M365-07": {
+      "status": "planned",
+      "evidence": {}
+    },
+    "M365-08": {
+      "status": "planned",
+      "evidence": {}
+    },
+    "M365-09": {
+      "status": "planned",
+      "evidence": {}
+    }
+  }
+}

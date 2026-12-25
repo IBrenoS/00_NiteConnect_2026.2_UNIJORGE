@@ -17,3 +17,6 @@
 - Verifique a branch e o estado do Git. Trabalhe na `main` limpa, preserve alterações existentes e peça decisão apenas diante de conflito real.
 - Não publique mudanças nem acione deploy sem solicitação. Preserve a ancestralidade exigida pelo redeploy do data center.
 - Informe mudanças, verificações executadas, resultados e limitações relevantes. Atualize documentação quando o contrato ou a operação mudar.
+
+## Programa Microsoft 365
+- Para tarefas M365, use [docs/microsoft-365/CONTEXT.md](docs/microsoft-365/CONTEXT.md) como entrada e siga [docs/microsoft-365/HARNESS.md](docs/microsoft-365/HARNESS.md). Carregue o contexto do bloco solicitado e preserve as fronteiras e gates desse programa. As demais tarefas continuam seguindo as diretrizes existentes.
