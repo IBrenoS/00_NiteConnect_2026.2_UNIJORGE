@@ -33,5 +33,12 @@ Thumbs.db
 *.tmp
 
 # Evidências e bytes privados de desenvolvimento
-.private/
-.playwright-cli/
+**/.private/
+**/.playwright-cli/
+**/.playwright-mcp/
+**/.vercel/
+**/output/
+**/artifacts/
+**/.vite/
+**/test-results/
+**/playwright-report/

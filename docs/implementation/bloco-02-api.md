@@ -120,9 +120,7 @@ Testcontainers. No ensaio local da API integrada em `127.0.0.1:8081`, o Postman
 Web com Desktop Agent e OAuth PKCE recebeu HTTP 200 em `GET /api/v1/me` e
 `GET /api/v1/projects`; a listagem de projetos estava vazia. As chamadas sem
 token a essas rotas receberam HTTP 401. A URL `8081` identifica somente o
-ensaio local; o contrato HTTP é independente da porta de implantação. Consulte
-as [evidências de execução](homologacao-bloco-02-local.md) e o
-[roteiro de staging](staging-bloco-02.md). Os demais fluxos do Bloco 02 foram
+ensaio local; o contrato HTTP é independente da porta de implantação. Os demais fluxos do Bloco 02 foram
 verificados automaticamente com identidades sintéticas; o aceite institucional
 formal continua pendente.
 

@@ -3,7 +3,7 @@
 **Atualização da sequência de migrações (27/10/2026):** o domínio acadêmico usa V8/V9. O catálogo completo está em `apps/api/src/main/resources/Migrations/README.md`; as versões já aplicadas são append-only e permanecem no histórico do Flyway.
 
 **Data:** 23/10/2026. **Estado atual:** contrato/plano aprovados pelo usuário para implementação nesta sessão; núcleo implementado, revisão independente tratada e 218 testes aprovados; PR #16 aberto para revisão. Ativação integral continua condicionada às decisões institucionais e à disponibilidade das evidências exigidas.
-**G0-A:** aprovado com o plano de execução. **G0-B:** ambientes conhecidos auditados e V6 acadêmica adotada. **G0:** encerrado nesse escopo; ver [evidências de execução](bloco-06-execution.md). O texto abaixo preserva o contrato inicialmente submetido; estados históricos de preparação não substituem o registro atual.
+**G0-A:** aprovado com o plano de execução. **G0-B:** ambientes conhecidos auditados e V6 acadêmica adotada. **G0:** encerrado nesse escopo. O texto abaixo preserva o contrato inicialmente submetido; estados históricos de preparação não substituem o registro atual.
 **Branch:** `docs/bloco-06-contrato`. **Base:** `origin/main`, commit `d787916bbd581ee2ec4c9d2ee85fe5af02f97239`.
 
 ## 1. Objetivo, autoridade e limites

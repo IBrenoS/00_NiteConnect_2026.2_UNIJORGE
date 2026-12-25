@@ -98,7 +98,7 @@ Não foram executadas exclusões permanentes nem arraste manual no navegador. Ex
 
 ## Arquivos e preservação
 
-A lista completa dos arquivos de implementação/testes desta etapa está em `output/08-4b-2/arquivos.txt`. Grupos principais: contratos/loaders/actions em lib/projects; rotas autenticadas; componentes de Projetos; extensão opcional projectContext no workspace canônico e retorno contextual de exclusão; endpoint contextual em lib/activities/data; serviço/controller/security/testes do backend; restauração de V43.
+Grupos principais: contratos/loaders/actions em lib/projects; rotas autenticadas; componentes de Projetos; extensão opcional projectContext no workspace canônico e retorno contextual de exclusão; endpoint contextual em lib/activities/data; serviço/controller/security/testes do backend; restauração de V43.
 
 As alterações anteriores em activity-list.tsx, activity-planning-preview.tsx e project-documents.tsx pertencem ao 08.4B-1 e foram preservadas. next-env.d.ts foi regenerado pelas ferramentas Next e restaurado ao conteúdo preexistente de desenvolvimento ao encerrar. Não houve commit, push, alteração de .env, credenciais ou infraestrutura documental.
 

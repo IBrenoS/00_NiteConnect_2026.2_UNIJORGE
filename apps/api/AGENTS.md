@@ -1,24 +1,19 @@
-# Regras específicas da API Spring Boot
+# NITE Connect — Backend
 
-**Aplicação:** `br.edu.unijorge.niteconnect.NiteConnectApplication`
+API Spring Boot, Java 21, Maven, PostgreSQL e Flyway.
 
-- Java 21, Spring Boot 4.1.1, Maven, PostgreSQL, Flyway, Spring Security.
-- Priorize código Java legível, nomes com significado e componentes pequenos.
-- Módulos novos pertencem a pacotes por domínio (`identity`, `members`, `projects` etc.). Crie-os só quando houver código real.
-- Dentro do módulo, use `api`, `application`, `domain` e `infrastructure` apenas quando forem necessários; evite camadas artificiais.
-- Exponha DTOs nas APIs; entidades JPA não são contratos HTTP.
-- Não use `@Data` indiscriminadamente em entidades JPA; não exponha segredos ou dados sensíveis em logs, erros ou `toString()`.
-- Transações no serviço de aplicação; consultas, paginação e índices devem ser intencionais.
-- O servidor é a autoridade de autorização para projetos, membros e dados acadêmicos.
-- A API começa em modo **deny-all**: só o endpoint de saúde é público. Não abra endpoints sem implementar e testar o mecanismo de proteção.
-- OAuth2/OIDC com Microsoft Entra será implementado no Bloco 01; não criar senhas próprias nem autenticação fictícia.
-- Migrações em `src/main/resources/Migrations`: append-only, versionadas e testadas com PostgreSQL. O catálogo `Migrations/README.md` relaciona cada versão ao bloco e ao escopo do esquema.
-- Testes unitários cobrem regras puras; testes de integração cobrem segurança, Flyway e persistência real.
-- Nunca afirmar que um teste passou sem saída real do comando/CI correspondente.
+## Implementação
+- Organize código por domínio. Utilize camadas `api`, `application`, `domain` e `infrastructure` quando justificadas pela responsabilidade; exponha DTOs, não entidades de persistência.
+- Centralize regras e transações nos serviços de aplicação; preserve integridade referencial e desempenho de consultas.
+- O backend é a autoridade de autorização: valide perfil, vínculo, titularidade e contexto. Mantenha acesso negado por padrão e exponha somente endpoints explicitamente previstos.
+- Preserve autenticação Microsoft Entra, contratos HTTP, auditoria e proteção de dados. Não exponha segredos nem dados sensíveis nos logs.
+- Migrações em `src/main/resources/Migrations` são append-only: não altere versões existentes. Valide alterações de esquema com PostgreSQL real e atualize o catálogo de migrações quando necessário.
 
-## Comandos esperados
-
-Na pasta `apps/api`:
-- Maven disponível: `./mvnw verify` (Linux/macOS) ou `.\mvnw.cmd verify` (Windows).
-- Alternativa sem Maven local: `docker compose -f ../../infra/compose.yaml --profile test run --rm api-tests`.
-- Para iniciar a API: `./mvnw spring-boot:run` (ou `.\mvnw.cmd` no Windows) após configurar `DB_PASSWORD` e subir o PostgreSQL.
+## Testes e execução
+- Priorize testes unitários para regras isoladas; use integração com PostgreSQL/Testcontainers quando a mudança envolver persistência, migrações ou consultas. Alterações de acesso exigem cobertura das permissões afetadas.
+- Execute a menor seleção adequada em `apps/api`:
+  - Classe ou método: `./mvnw "-Dtest=NomeTest#metodo" test` (omita `#metodo` para executar a classe).
+  - Classes relacionadas: `./mvnw "-Dtest=NomeTest,OutroTest" test`.
+  - Compilação isolada: `./mvnw -DskipTests compile`, quando suficiente para o risco.
+- No Windows, use `.\mvnw.cmd`. Reserve `verify` integral para a regressão ampla definida na raiz e para o CI.
+- Se a infraestrutura de teste estiver indisponível, informe a limitação e execute as verificações independentes que continuam pertinentes; não simule aprovação.

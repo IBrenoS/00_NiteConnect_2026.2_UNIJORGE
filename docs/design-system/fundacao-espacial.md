@@ -85,12 +85,11 @@ Validar a rota em 320, 360, 768, 1024, 1280 e 1440 CSS px, em Light e Dark. Conf
 - Em servidor de produção, `/` respondeu 200; `/dev/design-system/colors`, `/dev/design-system/typography` e `/dev/design-system/spacing` responderam 404.
 - Zoom nativo de navegador em 200%/400% não foi medido: o controle Playwright utilizado permite configurar viewport, mas não oferece um comando de zoom nativo. Não se considera a validação em viewport estreita equivalente a zoom.
 
-Capturas Playwright desta etapa ficam em `output/playwright/etapa-3-2/`: `spacing-dark-desktop.png`, `spacing-light-desktop.png`, `spacing-dark-mobile-360.png`, `spacing-light-mobile-360.png` e `spacing-density-compact-dark.png`. O script `validate-spacing.js` reproduz as medições de viewport, tema e densidade; `validate-text-spacing.js` reproduz os overrides de espaçamento textual.
 
 ## Implementação e limites
 
 - Primitivos: escala Tailwind nativa, sem duplicar escala em tokens CSS.
 - Convenções semânticas: expressas por utilities no container e nos agrupamentos; não foram adicionados aliases globais de layout.
 - Variante compacta: restrita à demonstração tabular, sem preferência ou efeito global.
-- Referência de implementação: `src/app/dev/design-system/spacing/page.tsx`, `src/components/spacing-foundation-lab.tsx`, `src/components/foundation-lab-navigation.tsx` e regras `spacing-lab-*` em `src/app/globals.css`.
+- Referência de implementação vigente: utilities de layout e espaçamento usadas pelos componentes em `apps/web/src/components/` e tokens em `apps/web/src/app/globals.css`.
 - A composição do workspace/diário existente não foi redesenhada nesta etapa.

@@ -57,7 +57,6 @@ npx vitest run src/lib/reports/pages.test.tsx
 - A execução direcionada final teve **48 testes aprovados em dez arquivos**, incluindo páginas, contratos, consulta com reportsOnly obrigatório, capacidades de abertura, vazio, retorno contextual, classificação na Biblioteca, menu e regressão de Meus arquivos/Collabora.
 - Depois, a pesquisa foi normalizada para parâmetros repetidos (`search` como array), sem erro de renderização. Os quatro testes de páginas foram reexecutados e aprovados; os outros 44 continuam válidos, pois esse ajuste não os afeta. O build e seu TypeScript foram executados novamente após esse ajuste.
 - O build de produção aprovou as rotas `/relatorios` e `/relatorios/[memberId]`. Não se declara a suíte completa verde no estado final a partir da execução ampla que teve uma falha.
-- Uma inspeção temporária gerou artefatos dos componentes reais com CSS compilado em `.private/reports-review`; o arquivo temporário de geração foi removido. A inspeção de desktop (1280 px), mobile (390 px), tema claro/escuro, foco e abertura dos acessos confirmou ausência de transbordamento da página e rolagem horizontal do grid. Esses artefatos são cenários de teste, não evidência de uma sessão Entra autenticada.
 - A rota real foi consultada sem sessão e retornou **307 para `/login`**. Não se falsificou autenticação para a revisão visual. Navegação e permissões autenticadas foram verificadas por testes de páginas e pela API com PostgreSQL, não por uma sessão Entra no navegador.
 - `git diff --check` aprovado. Sem commit, alterações em `.env` ou credenciais.
 

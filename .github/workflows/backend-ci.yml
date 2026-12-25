@@ -3,8 +3,7 @@ on:
   pull_request:
     paths:
       - 'apps/api/**'
-      - 'docs/implementation/staging-bloco-02.md'
-      - 'docs/superpowers/specs/2026-10-16-bloco-02-staging-design.md'
+      - 'docs/implementation/**'
       - '.github/workflows/backend-ci.yml'
   push:
     branches: [main, 'chore/**', 'feat/**', 'fix/**', 'infra/**']
@@ -27,11 +26,3 @@ jobs:
         run: mvn --batch-mode -f apps/api/pom.xml verify
       - name: Build backend container image
         run: docker build --platform linux/amd64 --tag nite-connect-api:${{ github.sha }} apps/api
-      - name: Publish verified JAR for the one-time bootstrap
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v4
-        with:
-          name: nite-connect-staging-bootstrap-${{ github.sha }}
-          path: apps/api/target/nite-connect-api-0.0.1-SNAPSHOT.jar
-          if-no-files-found: error
-          retention-days: 14

@@ -50,6 +50,12 @@ flowchart TD
 
 A exclusão automática de backups do banco não foi habilitada. O dump do PostgreSQL não substitui o backup e a reconciliação dos objetos no R2.
 
+## Armazenamento documental
+
+O bucket Cloudflare R2 é privado e usa a API compatível com S3. A API recebe endpoint, região, bucket e credenciais por configuração privada; para R2, `DOCUMENT_S3_PURGE_VERSIONS=false`, pois `ListObjectVersions` não está disponível. O SeaweedFS do Compose é apenas um storage local separado e não sincroniza objetos automaticamente com R2.
+
+Antes de migrar objetos entre storages, inventariar as chaves e referências no PostgreSQL, fazer backup dos dois lados e conferir leitura, tamanho e SHA-256 de cada objeto referenciado. Não usar ETag como prova de igualdade de bytes em objetos multipart. Preservar a origem até a reconciliação completa e planejar rollback do banco e dos objetos em conjunto. O redeploy da aplicação não realiza essa migração nem altera a configuração do bucket.
+
 ## Runbook do operador
 
 Execute os comandos a partir do host Proxmox, com a autorização necessária. Defina a variável `APP_CT` com o ID do LXC da aplicação antes de utilizar os comandos `pct exec`.

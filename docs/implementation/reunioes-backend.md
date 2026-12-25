@@ -141,7 +141,7 @@ Compartilhamento WhatsApp é iniciado manualmente pelo cliente com o link NITE C
 
 ## Limites de validação institucional
 
-O adaptador Graph e a fronteira de aquisição de token têm testes locais com HTTP e aquisição substituíveis: verificam assertion/escopos, uso do token Graph nas chamadas e ausência do bearer NITE nas requisições Graph. O OBO real foi tentado e o Entra respondeu `AADSTS65001`, antes de qualquer chamada Graph; criação automatizada Graph e permissões do organizador seguem sem prova real. Separadamente, a prova Teams Web manual em [2026-11-02-teams-link-prova-tenant.md](../auditorias/2026-11-02-teams-link-prova-tenant.md) confirmou evento salvo no calendário, geração de link Meet now e entrada do organizador em sala com áudio/vídeo desligados. O segundo perfil está aguardando autenticação manual da conta de teste; identidade, lobby e admissão não foram comprovados. Licença, mailbox, lobby e admissão de outras contas continuam sujeitos às políticas Microsoft.
+O adaptador Graph e a fronteira de aquisição de token têm testes locais com HTTP e aquisição substituíveis: verificam assertion/escopos, uso do token Graph nas chamadas e ausência do bearer NITE nas requisições Graph. O OBO real foi tentado e o Entra respondeu `AADSTS65001`, antes de qualquer chamada Graph; criação automatizada Graph e permissões do organizador seguem sem prova real. Separadamente, a prova Teams Web manual confirmou evento salvo no calendário, geração de link Meet now e entrada do organizador em sala com áudio/vídeo desligados. Identidade, lobby e admissão de outro perfil não foram comprovados. Licença, mailbox, lobby e admissão de outras contas continuam sujeitos às políticas Microsoft.
 
 ## Referências Microsoft
 

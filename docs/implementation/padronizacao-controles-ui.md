@@ -51,7 +51,6 @@ Meus arquivos, Lixeira, componentes documentais, sidebar, globals.css, dependên
 - Navegador Brave/Chromium: desktop 1920×941 e viewport 390×844; temas claro e escuro. Inspecionados Projetos, Minhas atividades, Gestão de atividades e laboratório de componentes. Conferidos menu aberto, busca preenchida, limpeza, estado vazio, filtros vindos da URL, abertura automática dos avançados, seleção de data por mouse/teclado, foco e serialização FormData com os avançados recolhidos. O calendário mobile permaneceu dentro do viewport, sem overflow horizontal.
 - O token de superfície tem alpha; os novos popovers compõem a superfície sobre o fundo opaco, evitando texto do conteúdo subjacente através do menu. A cor das opções é explícita nos dois temas.
 
-Evidências locais: `C:/Users/breno/.codex/artifacts/nite-ui-20261122/atividades-claro-desktop.jpg` e `C:/Users/breno/.codex/artifacts/nite-ui-20261122/gestao-escuro-mobile.jpg`.
 
 ## Limites da validação
 

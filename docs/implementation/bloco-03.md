@@ -45,8 +45,7 @@ Conclusão não valida horas, entregas ou notas. Não presumir normas institucio
 - `SecurityConfiguration` usa allowlist de método/rota e deny-all no restante.
   Acrescentar somente rotas implementadas e testadas; não liberar um prefixo inteiro.
 - `PageResult` limita páginas a 100 itens. Reutilizar formato e validação.
-- O staging tem preparação para Cloudflare Containers. Disco local de contêiner
-  não deve ser considerado armazenamento persistente de anexos institucionais.
+- Disco local de contêiner não deve ser considerado armazenamento persistente de anexos institucionais.
 
 ## 4. Decisões aprovadas pelo responsável
 

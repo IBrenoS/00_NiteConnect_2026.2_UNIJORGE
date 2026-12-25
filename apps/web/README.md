@@ -43,5 +43,4 @@ Validação local: `npm run lint`, `npm run typecheck`, `npm run test` e `npm ru
 - O seletor troca o contexto na rota atual. A navegação lateral só liga para páginas
   existentes; módulos ainda sem tela permanecem desabilitados e identificados como
   “Em desenvolvimento”.
-- Login, `/`, `/foundation` e ferramentas de prévia em desenvolvimento ficam fora do
-  route group autenticado.
+- Login, `/` e `/foundation` ficam fora do route group autenticado.

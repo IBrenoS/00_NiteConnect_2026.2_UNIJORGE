@@ -129,9 +129,8 @@ Esses ajustes são de teste e não alteram o mecanismo de autorização.
 
 Validação automatizada usa PostgreSQL real isolado, principais JWT fictícios para
 testes de autorização e testes criptográficos preservados do Bloco 01. O ensaio
-local posterior com Microsoft Entra está registrado nas
-[evidências de homologação técnica](homologacao-bloco-02-local.md). Nenhuma dessas
-verificações equivale ao aceite institucional ou à migração de produção.
+local posterior com Microsoft Entra não equivale ao aceite institucional ou à
+migração de produção.
 O advisory lock global continua sendo um compromisso explícito de baixo volume.
 
 ## Resultado da validação local
@@ -163,11 +162,8 @@ ou banco externo durante a implementação funcional.
 - A API integrada foi iniciada em Docker no computador local. O Postman Web com
   Desktop Agent e OAuth PKCE confirmou `GET /api/v1/me` e
   `GET /api/v1/projects` autenticados com HTTP 200. As negativas sem token
-  retornaram HTTP 401. As evidências detalhadas ficam no
-  [registro local](homologacao-bloco-02-local.md).
-- O [staging Cloudflare + Neon](staging-bloco-02.md) está preparado, mas o
-  Container não foi implantado porque a contratação do Workers Paid não foi
-  autorizada. Aceite institucional formal e migração de produção seguem pendentes.
+  retornaram HTTP 401. Aceite institucional formal e migração de produção não
+  decorrem desse ensaio.
 
 A matriz T01–T24 acima representa cobertura automatizada com identidades
 sintéticas; as duas consultas autenticadas manuais não exercitam todos esses

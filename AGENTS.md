@@ -1,20 +1,19 @@
-# NITE Connect — Instruções para agentes
+# NITE Connect — Diretrizes do repositório
 
 ## Trabalho
-- Implemente somente o solicitado e evite refatorações ou dependências sem necessidade.
+- Entregue o solicitado com a menor mudança coerente; evite refatorações e dependências sem benefício concreto.
+- Consulte apenas o código, os contratos e a documentação pertinentes. Priorize decisões vigentes.
+- Os `AGENTS.md` de cada aplicativo complementam estas diretrizes.
 
-## Git
-- Verifique a branch e o estado do repositório antes de editar. Se a `main` estiver limpa, trabalhe nela.
-- Se houver alterações locais na `main`, pergunte se deve continuar o trabalho na main preservando as alterações existente ou criar uma branch.
-## Testes
-- Execute os testes afetados e as verificações pertinentes à mudança; adicione ou ajuste testes para comportamentos novos.
-- Se uma suíte ampla apresentar falhas pontuais, após a correção reexecute apenas os testes falhos e os diretamente relacionados — não a suíte inteira por padrão.
-- Amplie a regressão quando houver impacto em código compartilhado, integrações, contratos, segurança ou configuração, ou quando o alcance da mudança for incerto.
-- Relate exatamente o que foi executado e aprovado. Não declare a suíte completa verde se não foi reexecutada no estado final.
+## Validação proporcional ao impacto
+- Execute a menor seleção de verificações que cubra a mudança e seus consumidores afetados. Documentação, comentários e instruções sem impacto executável podem ser validados pelo diff.
+- Priorize testes existentes e específicos. Adicione ou ajuste cobertura quando houver comportamento novo ou regressão não coberta.
+- Amplie a seleção conforme o impacto em módulos compartilhados, contratos, segurança, persistência, integrações ou configuração. Reserve suítes completas para regressão não delimitável, homologação integral, CI ou solicitação explícita.
+- Após uma falha, reexecute apenas os testes falhos e os afetados pela correção. Reaproveite resultados aprovados enquanto suas dependências relevantes não mudarem.
+- Não repita testes ou builds por formalidade, inclusive no encerramento. Não valide outro aplicativo sem impacto identificado.
+- Não desabilite testes, enfraqueça assertions ou oculte falhas. A política local não altera as exigências do CI.
 
-## Segurança e integridade
-- Valide autorização no backend conforme perfil, vínculo e contexto; autenticação não implica permissão de acesso.
-- Para mudanças no banco, crie novas migrações Flyway e valide-as em PostgreSQL real. Preserve auditoria quando a alteração envolver ações administrativas previstas.
-
-## Entrega
-- Resuma as alterações, os testes executados e eventuais pendências. Atualize a documentação somente se a mudança exigir.
+## Git e entrega
+- Verifique a branch e o estado do Git. Trabalhe na `main` limpa, preserve alterações existentes e peça decisão apenas diante de conflito real.
+- Não publique mudanças nem acione deploy sem solicitação. Preserve a ancestralidade exigida pelo redeploy do data center.
+- Informe mudanças, verificações executadas, resultados e limitações relevantes. Atualize documentação quando o contrato ou a operação mudar.

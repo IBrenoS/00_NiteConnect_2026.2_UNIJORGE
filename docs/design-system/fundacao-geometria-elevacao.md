@@ -66,6 +66,5 @@ Verificações executadas nesta revisão:
 - Dialog: `showModal()` abriu diálogo modal nativo; computed style confirmou raio 16px, shadow modal e backdrop temático. Escape fechou o diálogo e devolveu foco ao acionador.
 - `prefers-reduced-motion: reduce` e `forced-colors: active` foram emulados. O controle manteve altura mínima 44px, transição ficou em `0s` com redução de movimento, e o documento não apresentou overflow na emulação.
 - Em servidor de produção após build, `/` respondeu 200 e `/dev/design-system/geometry` respondeu 404.
-- Capturas reais e script reproduzível estão em `apps/web/output/playwright/etapa-4-2-geometry-20261027/` (`geometry-light-1440.png`, `geometry-dark-1440.png`, versões 360px, estados de menu/dialog e `validate-geometry.txt`).
 
 Zoom nativo do navegador em 200%/400% não foi validado: o Playwright CLI usado não expõe esse controle de zoom. As larguras CSS testadas não são apresentadas como equivalentes a zoom. Leitor de tela também não foi testado. O reflow estreito foi corrigido durante a inspeção: em mobile o contexto do popover ocupa a linha inteira antes do acionador, evitando quebra excessiva de palavras.
